@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: highlands-shop
+    runtime: node
+    plan: free
+    # --include=dev vì Render đặt NODE_ENV=production nên mặc định bỏ qua vite (devDependency)
+    buildCommand: cd client && npm install --include=dev && npm run build && cd ../server && npm install
+    startCommand: cd server && node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: MONGO_URI
+        sync: false        # dán chuỗi kết nối Atlas trong trang Render
+      - key: JWT_SECRET
+        generateValue: true
